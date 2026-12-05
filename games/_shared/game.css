@@ -179,6 +179,7 @@ canvas { display: block; touch-action: none; border-radius: 10px; }
   margin-bottom: 10px;
   font-weight: 700;
 }
+.g-panel .newrec[hidden] { display: none; }
 
 /* 触屏方向键 */
 .dpad {

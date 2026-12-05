@@ -2,6 +2,8 @@ node_modules/
 shots/
 test.js
 t2.js
+t3.js
+t4.js
 debug.js
 measure.js
 package.json

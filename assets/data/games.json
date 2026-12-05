@@ -1,0 +1,125 @@
+{
+  "app": {
+    "name": "怀旧游戏盒子",
+    "en": "RetroBox",
+    "slogan": "打开就玩，8 款经典一次装齐",
+    "version": "1.0.0",
+    "updated": "2026-12-05"
+  },
+  "categories": [
+    { "id": "all", "name": "全部", "emoji": "🎮" },
+    { "id": "arcade", "name": "街机", "emoji": "🕹️" },
+    { "id": "puzzle", "name": "益智", "emoji": "🧩" },
+    { "id": "action", "name": "射击", "emoji": "🚀" },
+    { "id": "table", "name": "棋牌", "emoji": "♟️" }
+  ],
+  "games": [
+    {
+      "id": "snake",
+      "name": "贪吃蛇",
+      "sub": "Snake",
+      "cat": "arcade",
+      "tags": ["经典", "无尽", "单机"],
+      "desc": "最原始的快乐。吃掉光点变长，别撞墙、别咬到自己。速度会随长度一点点变快。",
+      "emoji": "🐍",
+      "cover": ["#12b886", "#0b3d2e"],
+      "path": "games/snake/index.html",
+      "control": "方向键 / WASD / 滑动屏幕",
+      "hot": true
+    },
+    {
+      "id": "g2048",
+      "name": "2048",
+      "sub": "2048",
+      "cat": "puzzle",
+      "tags": ["数字", "益智", "单机"],
+      "desc": "同数字相撞即合并，一路推到 2048。看起来简单，想拿高分得提前三步布局。",
+      "emoji": "🔢",
+      "cover": ["#f59f00", "#5c3d00"],
+      "path": "games/g2048/index.html",
+      "control": "方向键 / 滑动屏幕",
+      "hot": true
+    },
+    {
+      "id": "tetris",
+      "name": "俄罗斯方块",
+      "sub": "Tetris",
+      "cat": "puzzle",
+      "tags": ["经典", "手感", "单机"],
+      "desc": "七种方块落下，填满一行就消除。连消有额外加分，堆到顶部就结束。",
+      "emoji": "🧱",
+      "cover": ["#5c7cfa", "#1b2a63"],
+      "path": "games/tetris/index.html",
+      "control": "← → 移动，↑ 旋转，↓ 加速，空格直落",
+      "hot": true
+    },
+    {
+      "id": "breakout",
+      "name": "打砖块",
+      "sub": "Breakout",
+      "cat": "arcade",
+      "tags": ["街机", "反弹", "关卡"],
+      "desc": "挡板接住小球，把砖一块块敲掉。漏球扣命，清完一屏自动进入下一关。",
+      "emoji": "🧨",
+      "cover": ["#f76707", "#5a2200"],
+      "path": "games/breakout/index.html",
+      "control": "鼠标 / 手指拖动挡板，或 ← →",
+      "hot": false
+    },
+    {
+      "id": "shooter",
+      "name": "星际射击",
+      "sub": "Star Raid",
+      "cat": "action",
+      "tags": ["射击", "弹幕", "无尽"],
+      "desc": "驾驶战机穿过陨石带，自动开火，击落敌机拿分。撑得越久，敌人越密。",
+      "emoji": "🚀",
+      "cover": ["#4c6ef5", "#0b1030"],
+      "path": "games/shooter/index.html",
+      "control": "手指拖动 / 鼠标移动 / 方向键",
+      "hot": false,
+      "new": true
+    },
+    {
+      "id": "minesweeper",
+      "name": "扫雷",
+      "sub": "Minesweeper",
+      "cat": "puzzle",
+      "tags": ["推理", "经典", "单机"],
+      "desc": "数字表示周围八格的地雷数。靠推理点开所有安全格，踩到雷就重来。",
+      "emoji": "💣",
+      "cover": ["#495057", "#1a1d21"],
+      "path": "games/minesweeper/index.html",
+      "control": "点击翻开，长按 / 右键插旗",
+      "hot": false,
+      "new": true
+    },
+    {
+      "id": "memory",
+      "name": "记忆翻牌",
+      "sub": "Memory",
+      "cat": "puzzle",
+      "tags": ["记忆", "休闲", "单机"],
+      "desc": "翻开两张找相同图案。用最少的步数、最短的时间清空全部卡牌。",
+      "emoji": "🃏",
+      "cover": ["#ae3ec9", "#2f0f3d"],
+      "path": "games/memory/index.html",
+      "control": "点击翻牌",
+      "hot": false
+    },
+    {
+      "id": "gomoku",
+      "name": "五子棋",
+      "sub": "Gomoku",
+      "cat": "table",
+      "tags": ["对战", "AI", "单机"],
+      "desc": "和电脑对弈，先连成五子者胜。AI 会堵你的活三，也会自己找机会。",
+      "emoji": "⚫",
+      "cover": ["#fab005", "#3d2a00"],
+      "path": "games/gomoku/index.html",
+      "control": "点击棋盘落子",
+      "hot": false
+    }
+  ],
+  "external": []
+}

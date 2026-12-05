@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05070b">
+<title>五子棋 · 游戏盒子</title>
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<link rel="stylesheet" href="../_shared/game.css">
+</head>
+<body data-game="gomoku">
+<div id="app">
+  <div class="g-top">
+    <button class="g-back" aria-label="返回">‹</button>
+    <div class="g-title">五子棋</div>
+    <button class="g-back" id="undo" aria-label="悔棋" style="font-size:14px">↶</button>
+    <button class="g-back" id="restart" aria-label="重新开始" style="font-size:15px">⟳</button>
+    <div class="g-scores">
+      <div class="g-score plain" style="min-width:64px"><i>状态</i><b id="turn">你先行</b></div>
+    </div>
+  </div>
+  <div class="g-stage">
+    <canvas id="cv"></canvas>
+    <div class="g-over" id="over" hidden>
+      <div class="g-panel">
+        <div class="ico" id="ovIco">⚫</div>
+        <h2 id="ovTitle">你赢了</h2>
+        <p id="ovText">连成五子，漂亮</p>
+        <div class="big" id="ovScore" hidden>0</div>
+        <div id="ovNew" class="newrec" hidden>新纪录</div>
+        <button class="g-btn" id="ovBtn">再来一局</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../_shared/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

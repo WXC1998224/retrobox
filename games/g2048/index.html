@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05070b">
+<title>2048 · 游戏盒子</title>
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<link rel="stylesheet" href="../_shared/game.css">
+<style>
+  .board {
+    position: relative;
+    background: #121822;
+    border-radius: 12px;
+    padding: var(--gap);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .cells { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: var(--gap); height: 100%; }
+  .cells i { background: rgba(255,255,255,.035); border-radius: 8px; display: block; }
+  .tiles { position: absolute; inset: var(--gap); }
+  .tile {
+    position: absolute;
+    width: var(--cell); height: var(--cell);
+    display: grid; place-items: center;
+    border-radius: 8px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: #303a4d;
+    color: #e8eefb;
+    transition: transform .11s ease, background .12s ease, color .12s ease;
+    will-change: transform;
+    z-index: 1;
+  }
+  .tile.pop { animation: pop .16s ease; }
+  .tile.merge { animation: merge .18s ease; }
+  .tile.dead { z-index: 0; }
+  @keyframes pop { from { transform: translate(var(--x), var(--y)) scale(.25); opacity: .4; } }
+  @keyframes merge { 0% { filter: brightness(1); } 45% { filter: brightness(1.9); } 100% { filter: brightness(1); } }
+  .tile[data-v="2"] { background: #2b3547; }
+  .tile[data-v="4"] { background: #35415a; }
+  .tile[data-v="8"] { background: #e9a13b; color: #1a1004; }
+  .tile[data-v="16"] { background: #ef7f38; color: #1a0c04; }
+  .tile[data-v="32"] { background: #f2603c; color: #fff; }
+  .tile[data-v="64"] { background: #ff4d6d; color: #fff; }
+  .tile[data-v="128"] { background: #8a6cf0; color: #fff; box-shadow: 0 0 16px rgba(138,108,240,.4); }
+  .tile[data-v="256"] { background: #5c7cfa; color: #fff; box-shadow: 0 0 18px rgba(92,124,250,.45); }
+  .tile[data-v="512"] { background: #1fb6a5; color: #fff; box-shadow: 0 0 18px rgba(31,182,165,.4); }
+  .tile[data-v="1024"] { background: #21c25f; color: #04180c; box-shadow: 0 0 20px rgba(33,194,95,.45); }
+  .tile[data-v="2048"] { background: linear-gradient(135deg,#ffd166,#ffb020); color: #2a1a00; box-shadow: 0 0 26px rgba(255,193,71,.6); }
+  .tile[data-v="4096"], .tile[data-v="8192"] { background: #fff; color: #2a1a00; box-shadow: 0 0 26px rgba(255,255,255,.5); }
+</style>
+</head>
+<body data-game="g2048">
+<div id="app">
+  <div class="g-top">
+    <button class="g-back" aria-label="返回">‹</button>
+    <div class="g-title">2048</div>
+    <button class="g-back" id="restart" aria-label="重新开始" style="font-size:15px">⟳</button>
+    <div class="g-scores">
+      <div class="g-score"><i>SCORE</i><b id="score">0</b></div>
+      <div class="g-score plain"><i>BEST</i><b id="best">0</b></div>
+    </div>
+  </div>
+  <div class="g-stage">
+    <div class="board" id="board">
+      <div class="cells">
+        <i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <div class="g-over" id="over" hidden>
+      <div class="g-panel">
+        <div class="ico" id="ovIco">🎉</div>
+        <h2 id="ovTitle">达成 2048</h2>
+        <p id="ovText">还能继续挑战更高数字</p>
+        <div class="big" id="ovScore">0</div>
+        <div id="ovNew" class="newrec" hidden>新纪录</div>
+        <button class="g-btn" id="ovBtn">再来一局</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-bottom">
+    <div class="dpad show">
+      <button class="up" data-dir="up" aria-label="上">▲</button>
+      <button class="left" data-dir="left" aria-label="左">◀</button>
+      <button class="down" data-dir="down" aria-label="下">▼</button>
+      <button class="right" data-dir="right" aria-label="右">▶</button>
+    </div>
+  </div>
+</div>
+<script src="../_shared/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

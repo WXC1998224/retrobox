@@ -1,0 +1,25 @@
+{
+  "name": "怀旧游戏盒子 · RetroBox",
+  "short_name": "游戏盒子",
+  "description": "8 款经典小游戏合集：贪吃蛇、2048、俄罗斯方块、打砖块、星际射击、扫雷、记忆翻牌、五子棋。打开就玩，支持离线。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "retrobox",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#080a10",
+  "theme_color": "#080a10",
+  "lang": "zh-CN",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "贪吃蛇", "url": "./index.html#/play/snake" },
+    { "name": "2048", "url": "./index.html#/play/g2048" },
+    { "name": "俄罗斯方块", "url": "./index.html#/play/tetris" }
+  ]
+}

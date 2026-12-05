@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05070b">
+<title>俄罗斯方块 · 游戏盒子</title>
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<link rel="stylesheet" href="../_shared/game.css">
+<style>
+  .tetris-wrap { display: flex; align-items: center; gap: 10px; height: 100%; }
+  .well { position: relative; }
+  .side { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .panel {
+    background: #101720;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 10px;
+    padding: 6px 8px 8px;
+    text-align: center;
+  }
+  .panel i { display: block; font-style: normal; font-size: 9px; letter-spacing: 1.4px; color: #7e8899; margin-bottom: 4px; }
+  .panel b { font-size: 16px; color: #ffc247; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body data-game="tetris">
+<div id="app">
+  <div class="g-top">
+    <button class="g-back" aria-label="返回">‹</button>
+    <div class="g-title">俄罗斯方块</div>
+    <div class="g-scores">
+      <div class="g-score"><i>SCORE</i><b id="score">0</b></div>
+      <div class="g-score plain"><i>BEST</i><b id="best">0</b></div>
+    </div>
+  </div>
+  <div class="g-stage">
+    <div class="tetris-wrap" id="wrap">
+      <div class="well"><canvas id="cv"></canvas></div>
+      <div class="side">
+        <div class="panel"><i>NEXT</i><canvas id="next" width="76" height="76"></canvas></div>
+        <div class="panel"><i>LV</i><b id="lv">1</b></div>
+        <div class="panel"><i>LINES</i><b id="lines">0</b></div>
+      </div>
+    </div>
+    <div class="g-over" id="over">
+      <div class="g-panel">
+        <div class="ico" id="ovIco">🧱</div>
+        <h2 id="ovTitle">俄罗斯方块</h2>
+        <p id="ovText">← → 移动，↑ 旋转，↓ 加速，空格直落</p>
+        <div class="big" id="ovScore" hidden>0</div>
+        <div id="ovNew" class="newrec" hidden>新纪录</div>
+        <button class="g-btn" id="ovBtn">开始游戏</button>
+      </div>
+    </div>
+  </div>
+  <div class="g-bottom">
+    <div class="dpad show">
+      <button class="left" data-act="left" aria-label="左">◀</button>
+      <button class="up" data-act="rotate" aria-label="旋转">⟳</button>
+      <button class="down" data-act="soft" aria-label="下">▼</button>
+      <button class="right" data-act="right" aria-label="右">▶</button>
+    </div>
+  </div>
+</div>
+<script src="../_shared/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

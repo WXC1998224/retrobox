@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#080a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="游戏盒子">
+<meta name="description" content="怀旧游戏盒子：贪吃蛇、2048、俄罗斯方块、打砖块、扫雷、五子棋等经典小游戏，打开就玩，支持离线。">
+<title>怀旧游戏盒子 · RetroBox</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🎮</div>
+    <div class="brand-txt">
+      <b>游戏盒子</b>
+      <span>RetroBox</span>
+    </div>
+  </div>
+  <label class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input id="q" type="search" placeholder="搜索游戏" autocomplete="off" enterkeyhint="search">
+    <button class="clr" id="clr" hidden aria-label="清空">×</button>
+  </label>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<nav class="tabbar" id="tabs">
+  <button data-tab="home" class="on">
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10.4 12 3.2l8.8 7.2"/><path d="M5.6 9.4V20h12.8V9.4"/><path d="M9.8 20v-5.6h4.4V20"/></svg></span>首页
+  </button>
+  <button data-tab="cat">
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.4" y="3.4" width="7.2" height="7.2" rx="2.2"/><rect x="13.4" y="3.4" width="7.2" height="7.2" rx="2.2"/><rect x="3.4" y="13.4" width="7.2" height="7.2" rx="2.2"/><rect x="13.4" y="13.4" width="7.2" height="7.2" rx="2.2"/></svg></span>分类
+  </button>
+  <button data-tab="fav">
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3.4 2.65 5.5 6 .85-4.35 4.3 1.05 6L12 17.2 6.65 20.05l1.05-6L3.35 9.75l6-.85z"/></svg></span>收藏
+  </button>
+</nav>
+
+<div class="sheet-mask" id="mask" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="player" id="player" hidden>
+  <div class="player-bar">
+    <button class="back" id="pback" aria-label="返回">‹</button>
+    <div class="ttl"><b id="ptitle">游戏</b><span id="psub"></span></div>
+    <button class="act" id="preload">重玩</button>
+    <button class="act" id="pfull">全屏</button>
+  </div>
+  <iframe class="player-frame" id="pframe" title="游戏" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05070b">
+<title>扫雷 · 游戏盒子</title>
+<link rel="icon" type="image/png" href="../../icons/icon-192.png">
+<link rel="stylesheet" href="../_shared/game.css">
+<style>
+  .ms {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 2px;
+    background: #0a1018;
+    padding: 4px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+  }
+  .cell {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    border-radius: 3px;
+    background: linear-gradient(160deg, #2c374a, #222b3a);
+    font-weight: 700;
+    display: grid; place-items: center;
+    font-variant-numeric: tabular-nums;
+    padding: 0;
+    transition: background .1s ease;
+  }
+  .cell:active { background: #3a475e; }
+  .cell.open {
+    background: #131a24;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
+  }
+  .cell.flag { color: #ff6b6b; }
+  .cell.mine { background: #ff4d6d; color: #fff; }
+  .cell.wrong { background: #6b2530; }
+  .cell.boom { background: #ff2d55; animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  .n1 { color: #4dabf7; } .n2 { color: #37b24d; } .n3 { color: #ff6b6b; }
+  .n4 { color: #9775fa; } .n5 { color: #f59f00; } .n6 { color: #20c997; }
+  .n7 { color: #e64980; } .n8 { color: #adb5bd; }
+  #mode.on { background: rgba(255,107,107,.22); border: 1px solid rgba(255,107,107,.5); }
+</style>
+</head>
+<body data-game="minesweeper">
+<div id="app">
+  <div class="g-top">
+    <button class="g-back" aria-label="返回">‹</button>
+    <div class="g-title">扫雷</div>
+    <button class="g-back" id="mode" aria-label="标记模式" style="font-size:15px">🚩</button>
+    <button class="g-back" id="restart" aria-label="重新开始" style="font-size:15px">⟳</button>
+    <div class="g-scores">
+      <div class="g-score"><i>剩余雷</i><b id="left">10</b></div>
+      <div class="g-score plain"><i>时间</i><b id="time">0:00</b></div>
+    </div>
+  </div>
+  <div class="g-stage">
+    <div class="ms" id="ms"></div>
+    <div class="g-over" id="over" hidden>
+      <div class="g-panel">
+        <div class="ico" id="ovIco">💣</div>
+        <h2 id="ovTitle">踩到雷了</h2>
+        <p id="ovText">再试一次，先推理再动手</p>
+        <div class="big" id="ovScore">0</div>
+        <div id="ovNew" class="newrec" hidden>新纪录</div>
+        <button class="g-btn" id="ovBtn">再来一局</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../_shared/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
